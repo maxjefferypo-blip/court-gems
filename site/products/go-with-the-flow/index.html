@@ -816,8 +816,7 @@ a.cg-chip{text-decoration:none}
     });
   }
   function renderHome(){
-    if (!document.getElementById('giftGrid')) { if (!shopView.hidden) renderShop(); return; }
-    document.getElementById('giftGrid').innerHTML = SETS.filter(function(s){ return s.variants[0].handle; }).concat([PACK]).map(card).join('');
+    if (!document.getElementById('dampGrid')) { if (!shopView.hidden) renderShop(); return; }
     document.getElementById('dampGrid').innerHTML = DAMPENERS.map(card).join('');
     document.querySelector('#dampeners .cg-eyebrow').textContent = '2-packs · ' + gbp(unitPrice(DAMPENERS[0], DAMPENERS[0].variants[0]));
     var setFrom = Math.min.apply(null, SETS.filter(function(s){ return s.variants[0].handle; }).map(function(s){ return unitPrice(s, s.variants[0]); }));
