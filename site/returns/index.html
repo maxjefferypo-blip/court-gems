@@ -612,6 +612,16 @@ a.cg-chip{text-decoration:none}
      (don't change those in Shopify). Local `imgs`/`price` are the fallback when Shopify can't be reached. */
   var GRIP = {White:'var(--cg-white)', Lavender:'var(--cg-lavender-300)', Blue:'var(--cg-sky)'};
 
+  /* ---------- Merchandising ----------
+     The one place to change product order and bestseller badges (ranked from Etsy sales).
+     dampenerOrder: default order of dampener designs on the home page, shop and collection pages.
+       Use each design's `id` from DAMPENERS below; any design not listed goes to the end.
+     bestsellers: product `id`s (any product type) that get a "Bestseller" badge on their cards. */
+  var MERCH = {
+    dampenerOrder:['yes-you-can', 'trust-the-process', 'yeehaw', 'caught-slippin', 'go-with-the-flow', 'smiley-days', 'sweet-sassy', 'self-love-club'],
+    bestsellers:['yes-you-can', 'trust-the-process', 'yeehaw']
+  };
+
   var DAMPENERS = [
     {id:'caught-slippin', title:"Caught Slippin'", badge:['Limited edition','lilac'],
       desc:"A cheeky banana peel for anyone who's ever slipped on the baseline.",
@@ -647,6 +657,8 @@ a.cg-chip{text-decoration:none}
       variants:[{name:'Forest', swatch:'#1F3A3A', handle:'tennis-vibration-dampener-go-with-the-97632', imgs:['go-with-the-flow-racket.jpg'], etsy:etsySearch('Go With The Flow')}]}
   ];
   DAMPENERS.forEach(function(d){ d.type = 'damp'; d.pack = '2-pack'; d.price = 7.99; });
+  var merchRank = function(d){ var i = MERCH.dampenerOrder.indexOf(d.id); return i === -1 ? MERCH.dampenerOrder.length : i; };
+  DAMPENERS.sort(function(a, b){ return merchRank(a) - merchRank(b); });
 
   var GRIPS = {id:'overgrips', type:'grip', title:'Overgrips', pack:'3-pack', price:11.99,
     desc:'Soft, tacky synthetic overgrips for a comfortable court feel. Three to a pack, in a clear zip pouch.',
@@ -681,6 +693,8 @@ a.cg-chip{text-decoration:none}
   };
 
   var ALL = SETS.concat([PACK], DAMPENERS, [GRIPS]);
+  ALL.forEach(function(p){ p.bestseller = MERCH.bestsellers.indexOf(p.id) !== -1; });
+  var BESTSELLER = ['<span class="cg-badge__star" aria-hidden="true">\u2605</span>Bestseller', 'best'];
   var BYHANDLE = {};
   ALL.forEach(function(p){ p.variants.forEach(function(v){ if (v.handle) BYHANDLE[v.handle] = {p:p, v:v}; }); });
   var LIVE = false;
@@ -808,7 +822,7 @@ a.cg-chip{text-decoration:none}
       var alt = imgs[1] || (p.variants[1] && imgsOf(p.variants[1])[0]) || (p.type === 'set' && imgsOf(dampOf(p).v)[0]);
       var b = buyState(v) === 'soldout' ? ['Sold out','soldout'] : buyState(v) === 'soon' && p.type === 'set' ? ['Coming soon','new'] : p.badge;
       media = '<div class="cg-pcard__media"><img src="' + sized(imgs[0], 700) + '" alt="' + esc(p.title) + '" loading="lazy">' +
-        (alt ? '<img class="cg-pcard__alt" src="' + sized(alt, 700) + '" alt="" loading="lazy">' : '') + '<div class="cg-pcard__badges">' + badge(b) + '</div></div>';
+        (alt ? '<img class="cg-pcard__alt" src="' + sized(alt, 700) + '" alt="" loading="lazy">' : '') + '<div class="cg-pcard__badges">' + badge(b) + (p.bestseller && buyState(v) !== 'soldout' ? badge(BESTSELLER) : '') + '</div></div>';
     }
     if (p.type === 'set') { var dv = dampOf(p); sub = '3 × ' + gripFor(p.grip).name + ' overgrips + ' + dv.d.title + ' ' + dv.v.name; }
     else sub = p.variants.length > 1 ? p.variants.length + (p.type === 'grip' ? ' colours · ' : ' editions · ') + p.pack : v.name + ' · ' + p.pack;
