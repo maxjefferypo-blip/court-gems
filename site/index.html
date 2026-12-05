@@ -216,6 +216,9 @@ a.cg-rating:hover span:last-child{text-decoration:underline;text-underline-offse
 /* Reviews: "Spotted on court". Intro left, a row of customer photos in holo frames that runs off the right edge */
 .ugc{overflow:hidden}
 @media (min-width:990px){.ugc.sec{padding-block:var(--space-16)}}
+/* Reviews follow the category tiles on the same white background: trim the top so the two paddings don't stack into a double gap. */
+.sec--tight + .ugc.sec{padding-top:var(--space-6)}
+@media (min-width:990px){.sec--tight + .ugc.sec{padding-top:var(--space-8)}}
 .ugc__in{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding-left:var(--gutter)}
 .ugc__intro{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding-right:var(--gutter-r)}
 .ugc__intro h2{margin:0;font-size:clamp(36px,4.2vw,54px);text-wrap:balance}
@@ -591,20 +594,6 @@ a.cg-chip{text-decoration:none}
       <a class="cg-ccard" href="/collections/gift-sets/"><img src="img/set-championship-white.jpg" alt="" loading="lazy"><span class="cg-ccard__label"><span>Gift sets<small data-tile="gifts">From £15.99</small></span><span class="cg-ccard__arrow"><svg class="i i--xs"><use href="#i-arrow"></use></svg></span></span></a>
       <a class="cg-ccard" href="/collections/dampeners/"><img src="img/caught-slippin.jpg" alt="" loading="lazy"><span class="cg-ccard__label"><span>Dampeners<small data-tile="damp">£7.99 a pair · 8 designs</small></span><span class="cg-ccard__arrow"><svg class="i i--xs"><use href="#i-arrow"></use></svg></span></span></a>
       <a class="cg-ccard" href="/collections/overgrips/"><img src="img/overgrips-blue.jpg" alt="" loading="lazy"><span class="cg-ccard__label"><span>Overgrips<small data-tile="grips">£11.99 for 3 · 3 colours</small></span><span class="cg-ccard__arrow"><svg class="i i--xs"><use href="#i-arrow"></use></svg></span></span></a>
-    </div>
-  </section>
-
-  <section class="sec sec--soft" id="gifts">
-    <div class="wrap">
-      <div class="shead">
-        <div>
-          <span class="cg-eyebrow">Made to gift</span>
-          <h2 class="cg-display">Gift sets</h2>
-          <p>Three overgrips and a matching dampener pair, ready for a birthday, a doubles partner or a treat for yourself.</p>
-        </div>
-        <a class="cg-btn cg-btn--ghost" href="/collections/gift-sets/">View all<svg class="i i--sm"><use href="#i-arrow"></use></svg></a>
-      </div>
-      <div class="grid grid--3" id="giftGrid"><div class="pitem"><a class="cg-pcard" href="/products/atp-blue-set/"><div class="cg-pcard__media"><img src="https://cdn.shopify.com/s/files/1/1107/7510/7909/files/il_fullxfull.8704639828_sht9.jpg?v=1792589900&amp;width=700" alt="The ATP Blue Set" loading="lazy"><img class="cg-pcard__alt" src="https://cdn.shopify.com/s/files/1/1107/7510/7909/files/il_fullxfull.8700455152_699h.jpg?v=1792589835&amp;width=700" alt="" loading="lazy"><div class="cg-pcard__badges"></div></div><div class="cg-pcard__body"><h3 class="cg-pcard__title">The ATP Blue Set</h3><span class="cg-pcard__sub">3 × ATP Blue overgrips + Smiley Days Sky</span><span class="cg-pcard__price"><span class="cg-price"><span class="cg-price__current">£15.99</span><span class="cg-price__unit">Worth £19.98 separately</span></span></span></div></a><div class="pitem__act"><button class="cg-btn cg-btn--primary cg-btn--sm" type="button" data-add="atp-blue-tennis-gift-set-3-overgrips-58540">Add to cart</button></div></div><div class="pitem"><a class="cg-pcard" href="/products/championship-white-set/"><div class="cg-pcard__media"><img src="https://cdn.shopify.com/s/files/1/1107/7510/7909/files/il_fullxfull.8704893294_akn2.jpg?v=1792590258&amp;width=700" alt="The Championship White Set" loading="lazy"><img class="cg-pcard__alt" src="https://cdn.shopify.com/s/files/1/1107/7510/7909/files/il_fullxfull.8752721429_7929.jpg?v=1792590196&amp;width=700" alt="" loading="lazy"><div class="cg-pcard__badges"></div></div><div class="cg-pcard__body"><h3 class="cg-pcard__title">The Championship White Set</h3><span class="cg-pcard__sub">3 × Wimbledon White overgrips + Trust The Process Championship Whites</span><span class="cg-pcard__price"><span class="cg-price"><span class="cg-price__current">£15.99</span><span class="cg-price__unit">Worth £19.98 separately</span></span></span></div></a><div class="pitem__act"><button class="cg-btn cg-btn--primary cg-btn--sm" type="button" data-add="championship-white-tennis-gift-set-3-69999">Add to cart</button></div></div><div class="pitem"><a class="cg-pcard" href="/products/all-stars/"><div class="cg-pcard__media"><img src="https://cdn.shopify.com/s/files/1/1107/7510/7909/files/il_fullxfull.8693888048_pt1f.jpg?v=1792586118&amp;width=700" alt="All Stars Pack" loading="lazy"><img class="cg-pcard__alt" src="https://cdn.shopify.com/s/files/1/1107/7510/7909/files/il_fullxfull.7886359077_66v2.jpg?v=1792586061&amp;width=700" alt="" loading="lazy"><div class="cg-pcard__badges"><span class="cg-badge cg-badge--holo">Gift ready</span></div></div><div class="cg-pcard__body"><h3 class="cg-pcard__title">All Stars Pack</h3><span class="cg-pcard__sub">Mixed · 4-pack</span><span class="cg-pcard__price"><span class="cg-price"><span class="cg-price__current">£17.99</span></span></span></div></a><div class="pitem__act"><button class="cg-btn cg-btn--primary cg-btn--sm" type="button" data-add="4-pack-court-gems-racket-vibration-16070">Add to cart</button></div></div></div>
     </div>
   </section>
 
@@ -986,8 +975,7 @@ a.cg-chip{text-decoration:none}
     });
   }
   function renderHome(){
-    if (!document.getElementById('giftGrid')) { if (!shopView.hidden) renderShop(); return; }
-    document.getElementById('giftGrid').innerHTML = SETS.filter(function(s){ return s.variants[0].handle; }).concat([PACK]).map(card).join('');
+    if (!document.getElementById('dampGrid')) { if (!shopView.hidden) renderShop(); return; }
     document.getElementById('dampGrid').innerHTML = DAMPENERS.map(card).join('');
     document.querySelector('#dampeners .cg-eyebrow').textContent = '2-packs · ' + gbp(unitPrice(DAMPENERS[0], DAMPENERS[0].variants[0]));
     var setFrom = Math.min.apply(null, SETS.filter(function(s){ return s.variants[0].handle; }).map(function(s){ return unitPrice(s, s.variants[0]); }));
