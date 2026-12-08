@@ -117,6 +117,10 @@ a.cg-iconbtn{text-decoration:none}
 .hero__text h1{margin:0;font-size:clamp(48px,7.2vw,96px);text-wrap:balance}
 .hero__text p{margin:0;font-size:var(--text-body-lg);line-height:1.6;max-width:24em;color:var(--cg-indigo-900)}
 .hero__cta{display:flex;flex-wrap:wrap;gap:12px;padding-top:8px}
+/* Free overgrip sticker under the hero buttons (promotion: remove with the PROMO setting) */
+.hero__promo{display:inline-flex;align-items:center;gap:8px;margin:4px 0 0;padding:9px 18px 9px 14px;border-radius:var(--radius-pill);background:var(--cg-banana);box-shadow:0 0 0 2px var(--cg-indigo-700),4px 4px 0 var(--cg-indigo-700);transform:rotate(-1.5deg);font-size:14px;line-height:1.3;letter-spacing:.2px;color:var(--cg-indigo-900)}
+.hero__promo .i{flex:none;color:var(--cg-indigo-700)}
+.hero__promo b{color:var(--cg-indigo-700)}
 .hero__img{background:var(--cg-studio);aspect-ratio:4/3;max-width:100%;overflow:hidden}
 .hero__img img{width:100%;height:100%;object-fit:cover}
 .spk{position:absolute;pointer-events:none}
@@ -566,6 +570,7 @@ a.cg-chip{text-decoration:none}
         <a class="cg-btn cg-btn--primary cg-btn--lg" href="/collections/gift-sets/">Shop gift sets</a>
         <a class="cg-btn cg-btn--secondary cg-btn--lg" href="/shop/">Shop all</a>
       </div>
+      <p class="hero__promo"><svg class="i i--sm"><use href="#i-gift"></use></svg><span><b>Free overgrip</b> with every order</span></p>
     </div>
     <div class="hero__img"><img src="img/hero-smiley-days.jpg" alt="A Smiley Days dampener on a white racket, next to a Smiley Days 2-pack in its holographic pouch" width="1254" height="1254" fetchpriority="high"></div>
   </section>
@@ -573,6 +578,7 @@ a.cg-chip{text-decoration:none}
   <section class="ticker ticker--rev" aria-label="Why Court Gems">
     <div class="ticker__fade"><div class="ticker__track">
       <ul class="ticker__group">
+        <li><span><b>Free overgrip</b> With every order, while stocks last</span></li>
         <li><span><b>Designed in London</b> Original designs, drawn by us</span></li>
         <li><span><b>Small-batch drops</b> Limited editions, made in small runs</span></li>
         <li><span><b>Not on every racket</b> Designs you won't spot on every court</span></li>
@@ -581,6 +587,7 @@ a.cg-chip{text-decoration:none}
         <li><span><b>Your racket, upgraded</b> Softer, quieter hits with a lot more character</span></li>
       </ul>
       <ul class="ticker__group" aria-hidden="true">
+        <li><span><b>Free overgrip</b> With every order, while stocks last</span></li>
         <li><span><b>Designed in London</b> Original designs, drawn by us</span></li>
         <li><span><b>Small-batch drops</b> Limited editions, made in small runs</span></li>
         <li><span><b>Not on every racket</b> Designs you won't spot on every court</span></li>
