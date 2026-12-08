@@ -131,6 +131,8 @@ a.cg-iconbtn{text-decoration:none}
 @keyframes burst-in{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
 .hero__img{background:var(--cg-studio);aspect-ratio:4/3;max-width:100%;overflow:hidden}
 .hero__img img{width:100%;height:100%;object-fit:cover}
+/* Phones and tablets: the photo as a smaller framed card inside the page margins, not a full-bleed block */
+@media (max-width:989px){.hero--framed .hero__img{box-sizing:border-box;width:auto;max-width:560px;margin:0 var(--gutter-r) 32px var(--gutter);aspect-ratio:3/2;padding:5px;border-radius:var(--radius-lg);background:var(--cg-holo);box-shadow:var(--shadow-soft)}.hero--framed .hero__img img{border-radius:calc(var(--radius-lg) - 5px)}}
 .spk{position:absolute;pointer-events:none}
 .hero__spk{display:none}  /* side sparkles: wide screens only, where the framed hero has side margins */
 @media (min-width:1280px){.hero--framed .hero__spk{display:block}}
@@ -140,7 +142,7 @@ a.cg-iconbtn{text-decoration:none}
 .hero__trust .cg-rating__fill{color:var(--cg-banana);-webkit-text-stroke:.6px var(--cg-indigo-700)}  /* banana stars pop on the lilac hero */
 @media (min-width:990px){
   /* Square photo column as tall as the hero (it grows if the text needs more room) */
-  .hero{--hero-h:clamp(360px,28vw,420px);grid-template-columns:minmax(0,1fr) var(--hero-h);min-height:var(--hero-h)}
+  .hero{--hero-h:clamp(300px,24vw,350px);grid-template-columns:minmax(0,1fr) var(--hero-h);min-height:var(--hero-h)}
   .hero__img{aspect-ratio:auto;height:100%}
   /* copy starts on the same line as the rest of the page content, not hard against the window edge */
   .hero__text{justify-content:center;padding-block:40px;padding-left:max(64px, var(--gutter), calc((100vw - var(--page-width)) / 2 + var(--gutter)));padding-right:48px}
