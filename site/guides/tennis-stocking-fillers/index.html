@@ -470,6 +470,7 @@ a.cg-chip{text-decoration:none}
   <div class="ticker" role="region" aria-label="Announcements">
     <div class="ticker__track">
       <ul class="ticker__group">
+        <li>Free overgrip with every order</li>
         <li>New: tennis gift sets</li>
         <li>Rated 5.0 ★ on Etsy</li>
         <li>Gift-ready holo packs</li>
@@ -478,6 +479,7 @@ a.cg-chip{text-decoration:none}
         <li>3g silicone, fits standard rackets</li>
       </ul>
       <ul class="ticker__group" aria-hidden="true">
+        <li>Free overgrip with every order</li>
         <li>New: tennis gift sets</li>
         <li>Rated 5.0 ★ on Etsy</li>
         <li>Gift-ready holo packs</li>
@@ -610,6 +612,10 @@ a.cg-chip{text-decoration:none}
   var etsySearch = function(q){ return ETSY + '?search_query=' + encodeURIComponent(q); };
   /* Delivery and returns: must match Shopify (Settings → Shipping and delivery, Policies) and pages.py */
   var DELIVERY = {standard:4.99, express:6.99, freeOver:50, returnDays:30};
+  /* Free overgrip promotion: shown on dampener product pages and in the cart. Set on:false to switch it off
+     (and remove the first line of the announcement bar). Nothing is added to the cart: the grip is packed in by hand. */
+  var PROMO = {on:true, title:'Free overgrip with every order.', pdp:'No code needed, while stocks last.',
+    cart:'We\'ll pack one in with your order. No code needed, while stocks last.'};
 
   /* ---------- Catalogue structure ----------
      The site groups Shopify products into designs and editions. `handle` is the Shopify product URL handle
@@ -1013,6 +1019,7 @@ a.cg-chip{text-decoration:none}
               '</div></div>' +
             chips(p, vi, 'data-variant') +
             '<div class="buy" id="mainBuy">' + buyButton(p, v, true, true) + '</div>' +
+            (st === 'add' && p.type === 'damp' ? promo(PROMO.pdp) : '') +
             (st === 'add' ? trust(p) : note ? '<span class="buy__note">' + icon('check', 'i--xs') + note + '</span>' : '') +
             pairBox(p, v) + alt +
             '<p class="pinfo__desc">' + esc(p.desc) + '</p>' + details(p) +
@@ -1035,6 +1042,9 @@ a.cg-chip{text-decoration:none}
 
   /* ---------- Cart drawer ---------- */
   var drawer = document.getElementById('cartDrawer'), cartBody = document.getElementById('cartBody'), lastFocus = null;
+  function promo(sub){
+    return PROMO.on ? '<p class="promo">' + icon('gift', 'i--sm') + '<span><b>' + PROMO.title + '</b> ' + sub + '</span></p>' : '';
+  }
   function freeShip(sub){
     var left = DELIVERY.freeOver - sub, pct = Math.min(100, sub / DELIVERY.freeOver * 100);
     return '<div class="freeship"><span>' + (left <= 0 ? 'You get <b>free UK delivery</b>.' : 'Spend <b>' + gbp(left) + '</b> more for free UK delivery.') + '</span>' +
@@ -1074,7 +1084,7 @@ a.cg-chip{text-decoration:none}
           '<span class="cg-citem__total">' + gbp(+l.cost.totalAmount.amount) + '</span></div>';
       }).join('') + '</div>' +
       '<div class="summary"><div class="summary__row"><span class="cg-heading">Subtotal</span><b>' + gbp(+cart.cost.subtotalAmount.amount) + '</b></div>' +
-        freeShip(+cart.cost.subtotalAmount.amount) +
+        freeShip(+cart.cost.subtotalAmount.amount) + promo(PROMO.cart) +
         '<p>Discounts and delivery calculated at checkout.</p>' +
         '<div class="giftnote"><label class="giftnote__label" for="giftNote">' + icon('gift', 'i--xs') + 'Gift note <span>(optional)</span></label>' +
           '<textarea class="giftnote__input" id="giftNote" maxlength="250" rows="2" placeholder="Happy birthday! Have a great season.">' + esc(cart.note || '') + '</textarea>' +

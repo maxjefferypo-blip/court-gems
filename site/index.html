@@ -117,6 +117,18 @@ a.cg-iconbtn{text-decoration:none}
 .hero__text h1{margin:0;font-size:clamp(48px,7.2vw,96px);text-wrap:balance}
 .hero__text p{margin:0;font-size:var(--text-body-lg);line-height:1.6;max-width:24em;color:var(--cg-indigo-900)}
 .hero__cta{display:flex;flex-wrap:wrap;gap:12px;padding-top:8px}
+/* Free overgrip starburst sticker on the hero photo (promotion: remove with the PROMO setting) */
+.hero .hero__img{position:relative;overflow:visible}
+.hero__burst{position:absolute;z-index:2;top:-26px;right:14px;width:118px;height:118px;margin:0;display:grid;place-items:center;transform:rotate(10deg);pointer-events:none}
+.hero__burst-shape{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hero__burst-text{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;line-height:.9;color:var(--cg-indigo-700)}
+.hero__burst-text b{font-family:var(--font-heading);font-weight:800;font-stretch:80%;text-transform:uppercase;letter-spacing:-.01em}
+.hero__burst-text b:first-child{font-size:30px}
+.hero__burst-text b+b{font-size:17px}
+.hero__burst-text small{margin-top:4px;max-width:70px;font-size:10px;font-weight:700;line-height:1.15;letter-spacing:.2px;color:var(--cg-indigo-900)}
+@media (min-width:990px){.hero__burst{top:-30px;right:auto;left:-54px;width:142px;height:142px;transform:rotate(-12deg)}.hero__burst-text b:first-child{font-size:36px}.hero__burst-text b+b{font-size:20px}.hero__burst-text small{font-size:11px;max-width:82px}}
+@media (prefers-reduced-motion:no-preference){.hero__burst{animation:burst-in .5s cubic-bezier(.2,.9,.3,1.3) .3s both}}
+@keyframes burst-in{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
 .hero__img{background:var(--cg-studio);aspect-ratio:4/3;max-width:100%;overflow:hidden}
 .hero__img img{width:100%;height:100%;object-fit:cover}
 .spk{position:absolute;pointer-events:none}
@@ -472,6 +484,7 @@ a.cg-chip{text-decoration:none}
   <div class="ticker" role="region" aria-label="Announcements">
     <div class="ticker__track">
       <ul class="ticker__group">
+        <li>Free overgrip with every order</li>
         <li>New: tennis gift sets</li>
         <li>Rated 5.0 ★ on Etsy</li>
         <li>Gift-ready holo packs</li>
@@ -480,6 +493,7 @@ a.cg-chip{text-decoration:none}
         <li>3g silicone, fits standard rackets</li>
       </ul>
       <ul class="ticker__group" aria-hidden="true">
+        <li>Free overgrip with every order</li>
         <li>New: tennis gift sets</li>
         <li>Rated 5.0 ★ on Etsy</li>
         <li>Gift-ready holo packs</li>
@@ -565,12 +579,13 @@ a.cg-chip{text-decoration:none}
         <a class="cg-btn cg-btn--secondary cg-btn--lg" href="/shop/">Shop all</a>
       </div>
     </div>
-    <div class="hero__img"><img src="img/hero-smiley-days.jpg" alt="A Smiley Days dampener on a white racket, next to a Smiley Days 2-pack in its holographic pouch" width="1254" height="1254" fetchpriority="high"></div>
+    <div class="hero__img"><p class="hero__burst"><svg class="hero__burst-shape" viewBox="-4 -4 110 110" aria-hidden="true"><path d="M50.00 0.00 L57.12 5.06 L65.45 2.45 L70.66 9.46 L79.39 9.55 L82.17 17.83 L90.45 20.61 L90.54 29.34 L97.55 34.55 L94.94 42.88 L100.00 50.00 L94.94 57.12 L97.55 65.45 L90.54 70.66 L90.45 79.39 L82.17 82.17 L79.39 90.45 L70.66 90.54 L65.45 97.55 L57.12 94.94 L50.00 100.00 L42.88 94.94 L34.55 97.55 L29.34 90.54 L20.61 90.45 L17.83 82.17 L9.55 79.39 L9.46 70.66 L2.45 65.45 L5.06 57.12 L0.00 50.00 L5.06 42.88 L2.45 34.55 L9.46 29.34 L9.55 20.61 L17.83 17.83 L20.61 9.55 L29.34 9.46 L34.55 2.45 L42.88 5.06Z" transform="translate(4 4)" fill="var(--cg-indigo-700)"></path><path d="M50.00 0.00 L57.12 5.06 L65.45 2.45 L70.66 9.46 L79.39 9.55 L82.17 17.83 L90.45 20.61 L90.54 29.34 L97.55 34.55 L94.94 42.88 L100.00 50.00 L94.94 57.12 L97.55 65.45 L90.54 70.66 L90.45 79.39 L82.17 82.17 L79.39 90.45 L70.66 90.54 L65.45 97.55 L57.12 94.94 L50.00 100.00 L42.88 94.94 L34.55 97.55 L29.34 90.54 L20.61 90.45 L17.83 82.17 L9.55 79.39 L9.46 70.66 L2.45 65.45 L5.06 57.12 L0.00 50.00 L5.06 42.88 L2.45 34.55 L9.46 29.34 L9.55 20.61 L17.83 17.83 L20.61 9.55 L29.34 9.46 L34.55 2.45 L42.88 5.06Z" fill="var(--cg-banana)" stroke="var(--cg-indigo-700)" stroke-width="2.5" stroke-linejoin="round"></path></svg><span class="hero__burst-text"><b>Free</b><b>overgrip</b><small>with every order</small></span></p><img src="img/hero-smiley-days.jpg" alt="A Smiley Days dampener on a white racket, next to a Smiley Days 2-pack in its holographic pouch" width="1254" height="1254" fetchpriority="high"></div>
   </section>
 
   <section class="ticker ticker--rev" aria-label="Why Court Gems">
     <div class="ticker__fade"><div class="ticker__track">
       <ul class="ticker__group">
+        <li><span><b>Free overgrip</b> With every order, while stocks last</span></li>
         <li><span><b>Designed in London</b> Original designs, drawn by us</span></li>
         <li><span><b>Small-batch drops</b> Limited editions, made in small runs</span></li>
         <li><span><b>Not on every racket</b> Designs you won't spot on every court</span></li>
@@ -579,6 +594,7 @@ a.cg-chip{text-decoration:none}
         <li><span><b>Your racket, upgraded</b> Softer, quieter hits with a lot more character</span></li>
       </ul>
       <ul class="ticker__group" aria-hidden="true">
+        <li><span><b>Free overgrip</b> With every order, while stocks last</span></li>
         <li><span><b>Designed in London</b> Original designs, drawn by us</span></li>
         <li><span><b>Small-batch drops</b> Limited editions, made in small runs</span></li>
         <li><span><b>Not on every racket</b> Designs you won't spot on every court</span></li>
@@ -742,6 +758,10 @@ a.cg-chip{text-decoration:none}
   var etsySearch = function(q){ return ETSY + '?search_query=' + encodeURIComponent(q); };
   /* Delivery and returns: must match Shopify (Settings → Shipping and delivery, Policies) and pages.py */
   var DELIVERY = {standard:4.99, express:6.99, freeOver:50, returnDays:30};
+  /* Free overgrip promotion: shown on dampener product pages and in the cart. Set on:false to switch it off
+     (and remove the first line of the announcement bar). Nothing is added to the cart: the grip is packed in by hand. */
+  var PROMO = {on:true, title:'Free overgrip with every order.', pdp:'No code needed, while stocks last.',
+    cart:'We\'ll pack one in with your order. No code needed, while stocks last.'};
 
   /* ---------- Catalogue structure ----------
      The site groups Shopify products into designs and editions. `handle` is the Shopify product URL handle
@@ -1145,6 +1165,7 @@ a.cg-chip{text-decoration:none}
               '</div></div>' +
             chips(p, vi, 'data-variant') +
             '<div class="buy" id="mainBuy">' + buyButton(p, v, true, true) + '</div>' +
+            (st === 'add' && p.type === 'damp' ? promo(PROMO.pdp) : '') +
             (st === 'add' ? trust(p) : note ? '<span class="buy__note">' + icon('check', 'i--xs') + note + '</span>' : '') +
             pairBox(p, v) + alt +
             '<p class="pinfo__desc">' + esc(p.desc) + '</p>' + details(p) +
@@ -1167,6 +1188,9 @@ a.cg-chip{text-decoration:none}
 
   /* ---------- Cart drawer ---------- */
   var drawer = document.getElementById('cartDrawer'), cartBody = document.getElementById('cartBody'), lastFocus = null;
+  function promo(sub){
+    return PROMO.on ? '<p class="promo">' + icon('gift', 'i--sm') + '<span><b>' + PROMO.title + '</b> ' + sub + '</span></p>' : '';
+  }
   function freeShip(sub){
     var left = DELIVERY.freeOver - sub, pct = Math.min(100, sub / DELIVERY.freeOver * 100);
     return '<div class="freeship"><span>' + (left <= 0 ? 'You get <b>free UK delivery</b>.' : 'Spend <b>' + gbp(left) + '</b> more for free UK delivery.') + '</span>' +
@@ -1206,7 +1230,7 @@ a.cg-chip{text-decoration:none}
           '<span class="cg-citem__total">' + gbp(+l.cost.totalAmount.amount) + '</span></div>';
       }).join('') + '</div>' +
       '<div class="summary"><div class="summary__row"><span class="cg-heading">Subtotal</span><b>' + gbp(+cart.cost.subtotalAmount.amount) + '</b></div>' +
-        freeShip(+cart.cost.subtotalAmount.amount) +
+        freeShip(+cart.cost.subtotalAmount.amount) + promo(PROMO.cart) +
         '<p>Discounts and delivery calculated at checkout.</p>' +
         '<div class="giftnote"><label class="giftnote__label" for="giftNote">' + icon('gift', 'i--xs') + 'Gift note <span>(optional)</span></label>' +
           '<textarea class="giftnote__input" id="giftNote" maxlength="250" rows="2" placeholder="Happy birthday! Have a great season.">' + esc(cart.note || '') + '</textarea>' +
