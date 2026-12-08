@@ -229,7 +229,9 @@ a.cg-rating:hover span:last-child{text-decoration:underline;text-underline-offse
 .buy__note .i{color:var(--status-success)}
 
 /* Reviews: "Spotted on court". Intro left, a row of customer photos in holo frames that runs off the right edge */
-.ugc{overflow:hidden}
+.ugc{overflow:hidden;background:var(--ugc-bg,var(--cg-banana));border-block:2px solid var(--cg-indigo-700)}
+.ugc .cg-eyebrow,.ugc .ugc__rating{color:var(--cg-indigo-700)}
+.ugc__intro .cg-rating__stars{color:var(--cg-white)}
 @media (min-width:990px){.ugc.sec{padding-block:var(--space-16)}}
 .ugc__in{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding-left:var(--gutter)}
 .ugc__intro{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding-right:var(--gutter-r)}
@@ -605,7 +607,7 @@ a.cg-chip{text-decoration:none}
     </div></div>
   </section>
 
-  <section class="sec sec--soft" id="dampeners">
+  <section class="sec" id="dampeners">
     <div class="wrap">
       <div class="shead">
         <div>
