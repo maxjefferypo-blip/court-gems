@@ -143,7 +143,7 @@ a.cg-iconbtn{text-decoration:none}
 .hero__trust .cg-rating__fill{color:var(--cg-banana);-webkit-text-stroke:.6px var(--cg-indigo-700)}  /* banana stars pop on the lilac hero */
 @media (min-width:990px){
   /* Square photo column as tall as the hero (it grows if the text needs more room) */
-  .hero{--hero-h:clamp(300px,24vw,350px);grid-template-columns:minmax(0,1fr) var(--hero-h);min-height:var(--hero-h)}
+  .hero{--hero-h:clamp(340px,27vw,400px);grid-template-columns:minmax(0,1fr) var(--hero-h);min-height:var(--hero-h)}
   .hero__img{aspect-ratio:auto;height:100%}
   /* copy starts on the same line as the rest of the page content, not hard against the window edge */
   .hero__text{justify-content:center;padding-block:40px;padding-left:max(64px, var(--gutter), calc((100vw - var(--page-width)) / 2 + var(--gutter)));padding-right:48px}
@@ -151,7 +151,7 @@ a.cg-iconbtn{text-decoration:none}
   .hero__text p{max-width:28em;font-size:16px}
   /* .hero--framed: the photo as a holo-framed card inside the page margins, like the reviews and story sections.
      Remove the class from the section to go back to the full-bleed photo. */
-  .hero--framed{grid-template-columns:minmax(0,1fr) calc(var(--hero-h) + 12px);align-items:center;min-height:0;padding-block:36px;
+  .hero--framed{grid-template-columns:minmax(0,1fr) calc(var(--hero-h) + 12px);align-items:center;min-height:0;padding-block:56px;
     padding-right:max(64px, var(--gutter-r), calc((100vw - var(--page-width)) / 2 + var(--gutter-r)))}
   .hero--framed .hero__text{background:none;padding-block:0}
   .hero--framed .hero__img{box-sizing:border-box;height:auto;aspect-ratio:1/1;padding:6px;border-radius:var(--radius-xl);background:var(--cg-holo);box-shadow:var(--shadow-soft)}
